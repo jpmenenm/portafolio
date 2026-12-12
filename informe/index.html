@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe de práctica · Javiera Menéndez Marín</title>
+<meta name="description" content="Informe de práctica laboral en Diseño Digital y Publicitario, dot solutions 2026. Ocho proyectos reales: marca, UX, web y producción gráfica.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#dcdbd7;--paper2:#e8e7e3;--ink:#121212;--mut:#4d4d4b;--coral:#f0606f;--line:rgba(18,18,18,.22)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',system-ui,sans-serif;font-weight:400;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:99;opacity:.38;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .45  0 0 0 0 .45  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.serif{font-family:'Playfair Display',Georgia,serif}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(220,219,215,.86);backdrop-filter:blur(10px);border-bottom:1.5px solid var(--ink)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:21px}
+nav ul{display:flex;gap:30px;list-style:none;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+nav ul a{border-bottom:1.5px solid transparent;padding-bottom:2px}nav ul a:hover{border-color:var(--coral)}
+.btn{display:inline-block;padding:12px 24px;border:1.5px solid var(--ink);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;transition:.2s}
+.btn.k{background:var(--ink);color:var(--paper)}.btn.k:hover{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.btn.o:hover{background:var(--ink);color:var(--paper)}
+/* hero */
+.hero{min-height:100vh;padding:130px 0 70px;position:relative;display:flex;align-items:center}
+.hello{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,3vw,38px);margin-bottom:-.5em;position:relative;z-index:2}
+.big{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(70px,16vw,230px);line-height:.95;letter-spacing:-.04em;position:relative}
+.big i{font-weight:400;font-style:italic;letter-spacing:-.05em}
+.big .web{position:absolute;right:.4%;bottom:-.1em;font-family:'Archivo',sans-serif;font-style:normal;font-weight:900;font-size:.2em;letter-spacing:.02em;text-transform:uppercase;line-height:1}
+.name{font-family:'Kaushan Script',cursive;color:var(--coral);font-size:clamp(44px,8.5vw,120px);line-height:1;margin:-.55em 0 0 3%;transform:rotate(-4deg);position:relative;z-index:3;display:inline-block}
+.loop{position:absolute;left:0;top:.1em;width:68%;pointer-events:none;overflow:visible}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;margin-top:56px;align-items:end}
+.intro p{font-size:clamp(17px,1.7vw,21px);line-height:1.5;max-width:560px}
+.intro b{font-style:italic;font-weight:800}.intro mark{background:none;color:var(--coral);font-weight:800}
+.intro .meta{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-top:1.5px solid var(--ink);padding-top:14px;line-height:2}
+.meta span{display:block;color:var(--mut)}
+/* skills */
+.skills{background:var(--ink);color:var(--paper2);padding:90px 0;overflow:hidden}
+.skills .wrap{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;align-items:center}
+.skills h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.05}
+.skills h3 em{color:var(--coral)}
+.stack{list-style:none;text-align:right}
+.stack li{font-weight:900;text-transform:uppercase;font-size:clamp(30px,5.6vw,78px);line-height:.98;letter-spacing:-.025em}
+.stack li:nth-child(even){color:transparent;-webkit-text-stroke:1.5px var(--paper2)}
+/* work */
+.worktitle{padding:100px 0 30px;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid var(--ink);margin-bottom:80px;gap:20px;flex-wrap:wrap}
+.worktitle h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(48px,8vw,110px);letter-spacing:-.04em;line-height:.9}
+.worktitle h2 i{font-weight:400}
+.worktitle p{max-width:340px;font-size:15px;color:var(--mut)}
+.proj{padding-bottom:110px}
+.phead{display:flex;align-items:flex-end;gap:22px;margin-bottom:6px}
+.pn{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(70px,9vw,130px);line-height:.8;color:var(--coral)}
+.kind{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.state{display:inline-block;margin-top:6px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:4px 11px;border:1.5px solid var(--ink)}
+.state.live{background:var(--ink);color:var(--paper)}.state.wait{background:var(--coral);border-color:var(--coral)}
+.proj h2{margin:18px 0 34px}
+.proj h2 .t{display:block;font-weight:900;text-transform:uppercase;font-size:clamp(42px,7vw,100px);line-height:.92;letter-spacing:-.035em}
+.proj h2 em{display:block;font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(22px,2.6vw,34px);margin-top:10px}
+.pgrid{display:grid;grid-template-columns:5fr 6fr;gap:60px;align-items:start}
+.proj.rev .pgrid{grid-template-columns:6fr 5fr}.proj.rev .ptext{order:2}
+.sum{font-size:18px;line-height:1.55;margin-bottom:30px}
+.facts{border-top:1.5px solid var(--ink)}
+.facts>div{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts dt{font-family:'Playfair Display',serif;font-style:italic;font-weight:700;font-size:16px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.chips li{font-size:12px;padding:5px 12px;border:1px solid var(--ink);letter-spacing:.03em}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+.shots{display:grid;gap:34px;position:sticky;top:90px}
+.shot{position:relative}
+.frame{border:9px solid var(--ink);background:var(--ink);overflow:hidden;box-shadow:12px 12px 0 rgba(18,18,18,.14)}
+.frame img{width:100%;filter:grayscale(1) contrast(1.04);transition:filter .5s}
+.shot:hover .frame img{filter:none}
+.frame.crop{aspect-ratio:1440/653}.frame.crop img{height:100%;object-fit:cover;object-position:center bottom}
+.tape{position:absolute;z-index:2;left:-12px;top:-14px;transform:rotate(-4deg);background:var(--paper2);border:1.5px solid var(--ink);padding:3px 14px;font-weight:800;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.shot:nth-child(2) .tape{left:auto;right:-10px;transform:rotate(3deg)}
+figcaption{font-size:12px;color:var(--mut);margin-top:10px;letter-spacing:.04em}
+/* proceso */
+.process{background:var(--paper2);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:100px 0}
+.process h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(40px,6vw,84px);letter-spacing:-.035em;line-height:.95;margin-bottom:14px}
+.process h2 i{font-weight:400}
+.process .lead{max-width:560px;color:var(--mut);margin-bottom:56px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1.5px solid var(--ink);list-style:none}
+.steps li{padding:22px 18px 0 0}
+.steps b{font-family:'Playfair Display',serif;font-style:italic;font-size:38px;color:var(--coral);font-weight:400;line-height:1}
+.steps h4{font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:16px;margin:10px 0 8px}
+.steps p{font-size:14px;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:50px;list-style:none}
+.tools li{font-size:12.5px;padding:6px 14px;border:1px solid var(--ink);font-weight:600}
+/* contact */
+.contact{padding:120px 0 90px;text-align:center}
+.contact .k{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.contact h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(50px,10vw,150px);letter-spacing:-.04em;line-height:.92;margin:18px 0 0}
+.contact h2 i{font-weight:400}
+.contact .script{font-family:'Kaushan Script',cursive;color:var(--coral);font-size:clamp(34px,5.5vw,76px);display:block;transform:rotate(-3deg);margin:-.1em 0 34px}
+.contact p{max-width:480px;margin:0 auto 32px;color:var(--mut)}
+.contact .mail{display:inline-block;font-weight:800;font-size:clamp(18px,2.4vw,28px);border-bottom:3px solid var(--coral);padding-bottom:4px}
+footer{border-top:1.5px solid var(--ink);padding:24px 0;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media(max-width:920px){
+ nav ul{display:none}.intro,.skills .wrap,.pgrid,.proj.rev .pgrid{grid-template-columns:1fr}.proj.rev .ptext{order:0}
+ .stack{text-align:left}.shots{position:static}.steps{grid-template-columns:1fr 1fr}.facts>div{grid-template-columns:100px 1fr}
+ .hero{padding-top:100px}.wrap{padding:0 20px}
+ .big .web{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
+@media print{nav,body::before{display:none}.rv{opacity:1;transform:none}}
+
+/* ---- informe ---- */
+.hello{margin-bottom:.2em!important}
+.big{font-size:clamp(70px,17vw,250px)!important;line-height:.9!important}
+.de{font-weight:900;text-transform:uppercase;font-size:clamp(26px,6.2vw,92px);letter-spacing:-.01em;line-height:1;color:transparent;-webkit-text-stroke:2px var(--ink);margin:.1em 0 .5em}
+.name{margin:0!important;transform:rotate(-2deg)!important;font-size:clamp(40px,7vw,100px)!important;display:block!important;width:max-content;max-width:100%}
+.name svg{display:block;width:100%;height:.3em;margin-top:-.05em}
+
+.prog{position:fixed;top:0;left:0;height:4px;width:0;background:var(--coral);z-index:120}
+.hero .sub{margin-top:42px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;display:flex;gap:10px 26px;flex-wrap:wrap}
+.hero .sub span{border-top:1.5px solid var(--ink);padding-top:10px}
+.intro .q{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(22px,2.4vw,32px);line-height:1.3}
+.intro .q mark{background:none;color:var(--coral);font-weight:700}
+.toc{padding:90px 0 40px}
+.toc h2,.sec h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(44px,7vw,100px);letter-spacing:-.04em;line-height:.92}
+.toc h2 i,.sec h2 i{font-weight:400}
+.toc ol{list-style:none;margin-top:36px;border-top:1.5px solid var(--ink)}
+.toc li a{display:grid;grid-template-columns:90px 1fr auto;gap:18px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line);transition:.25s}
+.toc li a:hover{background:var(--ink);color:var(--paper);padding-left:18px}
+.toc li b{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:30px;color:var(--coral)}
+.toc li strong{font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(18px,2.4vw,30px)}
+.toc li em{font-family:'Playfair Display',serif;font-size:15px;color:var(--mut)}
+.toc li a:hover em{color:var(--paper2)}
+.marq{overflow:hidden;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--coral);padding:14px 0;margin:80px 0 0;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 38s linear infinite;font-weight:900;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(20px,3vw,38px)}
+.marq i{font-family:'Playfair Display',serif;font-weight:400;margin:0 .5em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:110px 0 30px}
+.sec .kicker{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:14px;display:block}
+.two{display:grid;grid-template-columns:5fr 6fr;gap:60px;margin-top:50px;align-items:start}
+.two p{font-size:17px;line-height:1.65;margin-bottom:18px}
+.two p b{font-weight:800}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px;border:1.5px solid var(--ink)}
+.mv div{padding:24px;font-size:15px;line-height:1.55}
+.mv div+div{border-left:1.5px solid var(--ink);background:var(--paper2)}
+.mv h4{font-family:'Playfair Display',serif;font-style:italic;font-size:26px;margin-bottom:8px}
+.org{margin-top:60px;border:1.5px solid var(--ink);padding:34px;background:var(--paper2);position:relative}
+.org h4{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:24px}
+.org .top{text-align:center;margin:0 auto 22px;width:max-content;max-width:100%;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);padding:10px 22px;font-weight:800;font-size:14px}
+.org .top small{display:block;font-weight:400;font-size:12px;opacity:.8}
+.org .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;padding-top:22px}
+.org .row::before{content:"";position:absolute;left:12%;right:12%;top:0;border-top:1.5px solid var(--ink)}
+.org .row::after{content:"";position:absolute;left:50%;top:-22px;height:22px;border-left:1.5px solid var(--ink)}
+.org .node{border:1.5px solid var(--ink);padding:14px;font-size:14px;background:var(--paper);position:relative}
+.org .node::before{content:"";position:absolute;left:50%;top:-23px;height:22px;border-left:1.5px solid var(--ink)}
+.org .node b{display:block;text-transform:uppercase;font-size:12.5px;letter-spacing:.06em}
+.org .node small{color:var(--mut)}
+.org .node.me{background:var(--coral);border-color:var(--ink)}.org .node.me small{color:var(--ink)}
+.org .foot{margin-top:22px;font-size:12.5px;color:var(--mut)}
+.polaroid{position:relative;max-width:420px}
+.polaroid .frame img{aspect-ratio:4/5;object-fit:cover}
+.shots{grid-template-columns:1fr 1fr;position:static}
+.shot.full{grid-column:1/-1}
+.shot.tall .frame img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+.proj .ptext{position:sticky;top:84px}
+.proj .big-n{position:absolute;right:0;top:-40px;font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(120px,22vw,320px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(18,18,18,.14);pointer-events:none;letter-spacing:-.06em}
+.proj{position:relative}
+.proj .pgrid,.proj h2,.proj .phead{position:relative;z-index:1}
+.quote{margin-top:26px;padding:18px 0 0;border-top:1.5px solid var(--ink);font-family:'Playfair Display',serif;font-style:italic;font-size:18px;line-height:1.4}
+.quote b{color:var(--coral);font-style:normal;font-family:'Archivo';text-transform:uppercase;font-size:11.5px;letter-spacing:.14em;display:block;margin-bottom:6px}
+.dots{display:flex;gap:7px;align-items:center;margin-top:20px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);display:block}.dots i.on{background:var(--coral)}
+.proc5{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:1.5px solid var(--ink);margin-top:50px}
+.proc5 li{padding:22px 16px 0 0}
+.proc5 b{font-family:'Playfair Display',serif;font-style:italic;font-size:42px;color:var(--coral);font-weight:400;line-height:1}
+.proc5 h4{font-weight:900;text-transform:uppercase;letter-spacing:.02em;font-size:17px;margin:10px 0 8px}
+.proc5 p{font-size:14px;color:var(--mut)}
+.learn{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:50px;border:1.5px solid var(--ink)}
+.learn article{padding:34px;border-bottom:1.5px solid var(--ink)}
+.learn article:nth-child(odd){border-right:1.5px solid var(--ink)}
+.learn article:nth-last-child(-n+2){border-bottom:0}
+.learn article:nth-child(2),.learn article:nth-child(3){background:var(--paper2)}
+.learn h3{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.05;margin-bottom:10px}
+.learn h3 em{color:var(--coral)}
+.learn p{font-size:15px;line-height:1.6}
+.link-t{margin-top:50px;border-top:1.5px solid var(--ink)}
+.link-t>div{display:grid;grid-template-columns:1fr 1.5fr;gap:28px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.link-t dt{font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.link-t dd{color:var(--mut)}
+.thanks{background:var(--ink);color:var(--paper2);padding:100px 0;margin-top:100px}
+.thanks .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.thanks h2{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:clamp(40px,6vw,86px);line-height:.95}
+.thanks h2 em{color:var(--coral)}
+.thanks p{font-size:17px;line-height:1.65;margin-bottom:16px;color:#cfcec9}
+.thanks p b{color:var(--paper2)}
+.refs{margin-top:60px;font-size:13px;color:var(--mut);display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center}
+.refs a{border-bottom:1px solid var(--ink)}
+@media(max-width:920px){
+ .two,.thanks .wrap,.mv,.learn{grid-template-columns:1fr}
+ .mv div+div{border-left:0;border-top:1.5px solid var(--ink)}
+ .org .row{grid-template-columns:1fr 1fr}.org .row::before,.org .row::after,.org .node::before{display:none}
+ .proj .ptext{position:static}.proc5{grid-template-columns:1fr 1fr}
+ .learn article:nth-child(odd){border-right:0}.learn article:nth-last-child(-n+2){border-bottom:1.5px solid var(--ink)}.learn article:last-child{border-bottom:0}
+ .link-t>div{grid-template-columns:1fr;gap:4px}
+ .toc li a{grid-template-columns:56px 1fr}.toc li em{display:none}
+ .proj .big-n{top:-10px}.shots{grid-template-columns:1fr}.shot.tall .frame img{aspect-ratio:auto}
+}
+
+[hidden]{display:none!important}
+.next{background:var(--coral);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:90px 0;text-align:center}
+.next small{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.next h2{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(40px,8vw,110px);letter-spacing:-.04em;line-height:.95;margin:14px 0 30px}
+.next h2 i{font-weight:400}
+.btn.big2{padding:20px 40px;font-size:14px;background:var(--ink);color:var(--paper);border-color:var(--ink);cursor:pointer}
+.btn.big2:hover{background:var(--paper);color:var(--ink)}
+.tl{list-style:none;border-top:1.5px solid var(--ink);margin-top:50px}
+.tl>li{display:grid;grid-template-columns:150px 1fr 1.2fr;gap:30px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}
+.tl .when{font-family:'Playfair Display',serif;font-style:italic;font-size:30px;color:var(--coral);line-height:1}
+.tl h3{font-weight:900;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(20px,2.4vw,30px);line-height:1.05}
+.tl h3 em{display:block;font-family:'Playfair Display',serif;text-transform:none;font-weight:400;font-size:17px;margin-top:8px;color:var(--mut)}
+.tl p{font-size:15.5px;line-height:1.6}
+.tl .chips{margin:14px 0 0}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--ink);margin-top:50px}
+.areas div{padding:26px;border-right:1.5px solid var(--ink)}.areas div:last-child{border-right:0}
+.areas div:nth-child(even){background:var(--paper2)}
+.areas b{font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:40px;color:var(--coral);line-height:1;display:block}
+.areas h4{text-transform:uppercase;font-weight:900;font-size:16px;margin:10px 0 8px}
+.areas p{font-size:14px;color:var(--mut)}
+.back{cursor:pointer;font:inherit;background:none;border:0;color:inherit}
+@media(max-width:920px){.tl li{grid-template-columns:1fr;gap:10px}.areas{grid-template-columns:1fr 1fr}.areas div{border-bottom:1.5px solid var(--ink)}.areas div:nth-child(even){border-right:0}}
+@media(prefers-reduced-motion:reduce){.marq div{animation:none}}
+@media print{.prog{display:none}}
+</style></head><body>
+<div class="prog" id="prog"></div>
+<div id="main"><nav><div class="wrap"><a class="logo" href="#top">Javiera Menéndez</a><ul><li><a href="#centro">Centro</a></li><li><a href="#tareas">Proyectos</a></li><li><a href="#proceso">Proceso</a></li><li><a href="#cierre">Cierre</a></li></ul><a class="btn k" href="mailto:menendezjaviera@gmail.com">Contacto</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<p class="hello">Mi práctica en dot solutions</p>
+<h1 class="big">Infor<i>me</i></h1>
+<div class="de">de práctica</div>
+<div class="name">Javiera Menéndez<svg viewBox="0 0 400 30" fill="none" stroke="#f0606f" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 18C60 4 120 26 190 14S320 8 396 16"/></svg></div>
+<div class="intro rv"><p class="q">Ocho proyectos reales en una consultora tecnológica y <mark>SAP Gold Partner</mark>: marca, experiencia de usuario, web y producción gráfica, <b>de la investigación a la entrega final.</b></p>
+<div class="meta">Técnico en Diseño Digital y Publicitario<span>Instituto Profesional Santo Tomás</span><span>Centro de práctica · dot solutions</span><span>Profesora guía · Desiree Alvarado Díaz</span><span>Santiago de Chile · junio de 2026</span></div></div>
+</div></header>
+
+<div class="marq" aria-hidden="true"><div>Smart Order<i>✦</i>Mobile One<i>✦</i>Mapa de ecosistema<i>✦</i>Email marketing<i>✦</i>Dot Experiences 2.0<i>✦</i>HostDot<i>✦</i>Evento SAP<i>✦</i>Kit de marca<i>✦</i>Smart Order<i>✦</i>Mobile One<i>✦</i>Mapa de ecosistema<i>✦</i>Email marketing<i>✦</i>Dot Experiences 2.0<i>✦</i>HostDot<i>✦</i>Evento SAP<i>✦</i>Kit de marca<i>✦</i></div></div>
+
+<section class="toc"><div class="wrap rv"><h2>Con<i>tenido</i></h2>
+<ol><li><a href="#intro"><b>01</b><strong>Apertura</strong><em>Introducción</em></a></li>
+<li><a href="#centro"><b>02</b><strong>Centro de práctica</strong><em>dot solutions</em></a></li>
+<li><a href="#p3-1"><b>3.1</b><strong>Smart Order</strong><em>Marca · Producto</em></a></li><li><a href="#p3-2"><b>3.2</b><strong>Mobile One</strong><em>Marca · Producto</em></a></li><li><a href="#p3-3"><b>3.3</b><strong>Mapa de ecosistema</strong><em>Diseño de información</em></a></li><li><a href="#p3-4"><b>3.4</b><strong>Email marketing</strong><em>Comunicación comercial</em></a></li><li><a href="#p3-5"><b>3.5</b><strong>Dot Experiences 2.0</strong><em>UX · Estrategia</em></a></li><li><a href="#p3-6"><b>3.6</b><strong>HostDot</strong><em>Marca · Web</em></a></li><li><a href="#p3-7"><b>3.7</b><strong>Evento SAP · Cars & Coffee</strong><em>Dirección de arte · Producción</em></a></li><li><a href="#p3-8"><b>3.8</b><strong>Kit de marca</strong><em>Sistemas de marca</em></a></li>
+<li><a href="#cierre"><b>04</b><strong>Conclusiones</strong><em>Cierre y aprendizajes</em></a></li>
+<li><a href="#vinculo"><b>05</b><strong>Vinculación con el área</strong><em>Carrera y práctica</em></a></li>
+<li><a href="#refs"><b>06</b><strong>Referencias</strong><em>Bibliografía y linkografía</em></a></li></ol></div></section>
+
+<section class="sec" id="intro"><div class="wrap"><span class="kicker">01 · Apertura</span><h2 class="rv">El diseño como <i>herramienta</i> estratégica</h2>
+<div class="two rv"><div><p><b>Un entorno de alta exigencia técnica.</b> Me desempeñé en el área de Diseño Digital y Web de dot solutions, donde el diseño no es un ejercicio aislado, sino un recurso al servicio de productos de software, soluciones empresariales y comunicación de marca.</p></div>
+<div><p>El objetivo fue aplicar y profundizar competencias de diseño gráfico, diseño digital, branding y UX/UI en proyectos concretos, <b>asumiendo procesos completos</b>: desde la investigación y conceptualización hasta la entrega de piezas listas para producción o implementación digital.</p>
+<p>Todos los días, de lunes a viernes, una «Daily» coordina las tareas entre el área de diseño y el área de programación.</p></div></div></div></section>
+
+<section class="skills"><div class="wrap"><h3>Lo que <em>hice</em>,<br>en cuatro frases</h3>
+<ul class="stack"><li>Rebranding</li><li>Manuales de marca</li><li>UX y estrategia</li><li>Web responsiva</li><li>Gran formato</li></ul></div></section>
+
+<section class="sec" id="centro"><div class="wrap"><span class="kicker">02 · Centro de práctica</span><h2 class="rv">dot <i>solutions</i></h2>
+<div class="two rv"><div class="polaroid shot"><span class="tape">La oficina</span><div class="frame"><img src="img/oficina.jpg" alt="Equipo de dot solutions trabajando en su oficina"></div><figcaption>El equipo de dot solutions, en la oficina</figcaption></div>
+<div><p>Consultora tecnológica chilena especializada en la transformación digital de empresas, con foco en software de gestión y en soluciones <b>SAP Business One</b>. Su propuesta tiene dos pilares: productos propios para retail y gastronomía (Smart Order, Mobile One y HostDot, donde trabajé directamente) y consultoría e implementación SAP.</p>
+<div class="mv"><div><h4>Misión</h4>Impulsar la transformación digital de las empresas con software inteligente y soluciones SAP, integrando tecnología, diseño y estrategia.</div><div><h4>Visión</h4>Ser el ecosistema tecnológico líder de la región, que democratiza la gestión de clase empresarial y pone a las personas en el centro.</div></div>
+<p style="margin-top:22px;font-size:15px">Su público: empresas medianas y grandes de retail y gastronomía, y organizaciones que quieren implementar o migrar a SAP. Comunicación B2B dirigida a gerencias de operaciones, TI y administración.</p></div></div>
+
+<div class="org rv"><h4>Organigrama simplificado</h4>
+<div class="top">Dirección / Gerencia General<small>Benjamín Belfus · Felipe Machuca</small></div>
+<div class="row"><div class="node"><b>Consultoría SAP</b><small>Implementación</small></div><div class="node"><b>Desarrollo</b><small>Software propio</small></div><div class="node"><b>Infraestructura</b><small>Hosting / TI</small></div><div class="node"><b>Diseño Digital y Web</b><small>Marca · UX/UI<br>Henry Tortoza, Product Manager y encargado de diseño</small>
+<div class="node me" style="margin-top:12px"><b>Práctica · Diseño</b><small>Javiera Menéndez</small></div></div></div>
+<div class="foot">Esquema referencial elaborado a partir de la observación del funcionamiento interno durante la práctica.</div></div>
+
+<ul class="tools rv" style="margin-top:46px"><li>Adobe Illustrator</li><li>Photoshop</li><li>Figma</li><li>WordPress + Elementor</li><li>HTML · CSS · JavaScript</li><li>Visual Studio Code</li><li>Claude AI</li><li>ChatGPT</li><li>Magnific AI</li></ul></div></section>
+
+<section class="sec" id="tareas"><div class="wrap"><span class="kicker">03 · Desarrollo</span><h2 class="rv">Tareas <i>ejecutadas</i></h2>
+<p class="rv" style="max-width:520px;margin-top:20px;color:var(--mut)">Proceso y descripción técnica de los trabajos realizados, organizados por proyecto.</p></div></section>
+<div class="wrap" style="padding-top:70px"><article class="proj rv" id="p3-1">
+<div class="big-n" aria-hidden="true">1</div>
+<div class="phead"><span class="pn">3.1</span><div><span class="kind">Marca · Producto</span></div></div>
+<h2><span class="t">Smart Order</span><em>Rebranding de un producto con respaldo SAP</em></h2>
+<div class="pgrid"><div class="ptext"><p class="sum">Smart Order centraliza y automatiza compras, inventario, producción y análisis, con integración a SAP. Audité su identidad original y conduje un proceso completo de rebranding.</p><dl class="facts"><div><dt>Diagnóstico</dt><dd>El isotipo (una caja isométrica) y la paleta amarillo/coral resultaban legibles pero genéricos frente al estándar logístico.</dd></div><div><dt>Decisión</dt><dd>Eliminé los amarillos y definí el Mint Green #0DE889 como color de acción. El nombre se mantuvo.</dd></div><div><dt>Isotipo</dt><dd>Una «S» dinámica inscrita en un hexágono, sobre retícula modular de 20×20 y ángulos de 45°.</dd></div><div><dt>Tipografía</dt><dd>Lexend Bold y Black, con el «punto final» de la marca matriz para que lea como producto hermano.</dd></div><div><dt>Resultado</dt><dd>Identidad normalizada geométricamente, con sistema de color y componentes UI listos para producción.</dd></div></dl><ul class="chips"><li>Illustrator</li><li>Photoshop</li><li>Manual de marca</li><li>Lámina comercial</li></ul></div>
+<div class="shots"><figure class="shot full"><span class="tape">Rebranding</span><div class="frame"><img src="img/smartorder.jpg" alt="Sistema de marca y piezas de aplicación"></div><figcaption>Sistema de marca y piezas de aplicación</figcaption></figure></div></div></article><article class="proj rev rv" id="p3-2">
+<div class="big-n" aria-hidden="true">2</div>
+<div class="phead"><span class="pn">3.2</span><div><span class="kind">Marca · Producto</span></div></div>
+<h2><span class="t">Mobile One</span><em>Identidad para un POS móvil de retail</em></h2>
+<div class="pgrid"><div class="ptext"><p class="sum">Mobile One es un sistema de venta asistida que permite cerrar transacciones en cualquier punto de la tienda. Fui desde el análisis del producto hasta el manual de identidad completo.</p><dl class="facts"><div><dt>Color</dt><dd>Azul brillante #3317F6 para diferenciarlo del ecosistema logístico verde: energía, velocidad y confianza tecnológica.</dd></div><div><dt>Isotipo</dt><dd>Línea continua con dualidad: una «m» que se transforma en un «1». La propuesta final, una «M» abstracta con punto final que simboliza la transacción, fue presentada y aprobada.</dd></div><div><dt>Manual</dt><dd>Grilla constructiva con Módulo Base (X), zona segura de 1X, degradados #0000FF a #4A90E2 y modo oscuro.</dd></div><div><dt>Tipografía</dt><dd>Satoshi en cinco pesos. Tamaños mínimos de 24 px (isotipo) y 80 px (imagotipo).</dd></div><div><dt>Aplicación</dt><dd>Presentación de ADN de marca con gradientes, patrones y mockups.</dd></div></dl><ul class="chips"><li>Pilares: Movilidad · Flujo · Conexión</li><li>Fluent Design</li><li>Manual de identidad</li></ul></div>
+<div class="shots"><figure class="shot full"><span class="tape">Mobile One</span><div class="frame"><img src="img/mobileone.jpg" alt="Sistema gráfico y piezas de aplicación"></div><figcaption>Sistema gráfico y piezas de aplicación</figcaption></figure></div></div></article><article class="proj rv" id="p3-3">
+<div class="big-n" aria-hidden="true">3</div>
+<div class="phead"><span class="pn">3.3</span><div><span class="kind">Diseño de información</span></div></div>
+<h2><span class="t">Mapa de ecosistema</span><em>Rediseño del mapa de soluciones por vertical</em></h2>
+<div class="pgrid"><div class="ptext"><p class="sum">Rediseñé el mapa visual que comunica a los clientes la estructura de productos de dot solutions, empezando por gastronomía y retail.</p><dl class="facts"><div><dt>Exploración</dt><dd>Primeras propuestas con formas orgánicas (burbujas y rombos) para poder reorganizar y renombrar productos con flexibilidad.</dd></div><div><dt>Iteración</dt><dd>Con la retroalimentación volví a un modelo cercano al original: una estructura tipo panal de hexágonos, más modular.</dd></div><div><dt>Jerarquía</dt><dd>Cinco niveles: operación, experiencia de cliente, inteligencia, core e integraciones.</dd></div><div><dt>Entregable</dt><dd>Iluminación para destacar el ERP y los módulos operativos. Queda proyectado como herramienta animable para presentaciones comerciales.</dd></div></dl><ul class="chips"><li>Hexágonos</li><li>Conexiones de flujo</li><li>Gastronomía</li><li>Retail</li></ul></div>
+<div class="shots"><figure class="shot full"><span class="tape">Gastronomía</span><div class="frame"><img src="img/eco-gastro.jpg" alt="Ecosistema DOT · Gastronomía"></div><figcaption>Ecosistema DOT · Gastronomía</figcaption></figure><figure class="shot full"><span class="tape">Retail</span><div class="frame"><img src="img/eco-retail.jpg" alt="Ecosistema DOT · Retail"></div><figcaption>Ecosistema DOT · Retail</figcaption></figure></div></div></article><article class="proj rev rv" id="p3-4">
+<div class="big-n" aria-hidden="true">4</div>
+<div class="phead"><span class="pn">3.4</span><div><span class="kind">Comunicación comercial</span></div></div>
+<h2><span class="t">Email marketing</span><em>Campaña «Engagement progresivo» · Mobile One POS</em></h2>
+<div class="pgrid"><div class="ptext"><p class="sum">Desarrollé campañas de mailing y material comercial para retail: RFID, gestión de reputación online (ORM) y el punto de venta Mobile One POS.</p><dl class="facts"><div><dt>Estrategia</dt><dd>El objetivo no era la venta directa, sino identificar intención mediante contenido de alto valor.</dd></div><div><dt>Estructura</dt><dd>600 px de ancho, márgenes laterales de 40 px, bloques redondeados de 12–20 px y espaciado en múltiplos de 8 px.</dd></div><div><dt>Estética</dt><dd>Dark mode con el imagotipo en degradado azul eléctrico.</dd></div><div><dt>Mensaje</dt><dd>Centrado en un dolor real del retail, la «doble digitación», con tres pilares: unificación total, ventas sin filas y arquitectura multiplataforma.</dd></div><div><dt>Respaldo</dt><dd>Inclusión visual de los adquirentes Getnet, Mercado Pago y Transbank.</dd></div></dl><ul class="chips"><li>Illustrator</li><li>Copywriting</li><li>CTA sin fricción</li></ul></div>
+<div class="shots"><figure class="shot full"><span class="tape">Mailing</span><div class="frame"><img src="img/mailing.jpg" alt="Pieza de mailing · Mobile One POS"></div><figcaption>Pieza de mailing · Mobile One POS</figcaption></figure></div></div></article><article class="proj rv" id="p3-5">
+<div class="big-n" aria-hidden="true">5</div>
+<div class="phead"><span class="pn">3.5</span><div><span class="kind">UX · Estrategia</span></div></div>
+<h2><span class="t">Dot Experiences 2.0</span><em>De cuponera transaccional a ecosistema social gastronómico</em></h2>
+<div class="pgrid"><div class="ptext"><p class="sum">Se me pidió proponer mejoras para una app de descuentos gastronómicos y hacerla escalable hasta poder monetizarla. Elaboré un informe UX completo con una estrategia de transición.</p><dl class="facts"><div><dt>Diagnóstico</dt><dd>Evaluación heurística: sobrecarga cognitiva por eventos ajenos a lo gastronómico y una brecha omnicanal en el ciclo de puntos.</dd></div><div><dt>Benchmark</dt><dd>Zomato, Morfy y Mesa, TripAdvisor: un espacio claro para el ecosistema gastronómico definitivo del país.</dd></div><div><dt>Modelo</dt><dd>Freemium: usuario gratuito con 20–30 % de descuento y suscripción Dot Prime ($2.990–$3.990 al mes) que recupera el descuento premium.</dd></div><div><dt>Visión</dt><dd>Dot Awards como estándar de la crítica gastronómica, con hoja de ruta en tres fases: MVP, motor de reservas y gamificación.</dd></div><div><dt>Pitch</dt><dd>Tras la aprobación de mi supervisor lo llevé a una presentación ante el equipo directivo.</dd></div></dl><ul class="chips"><li>Figma</li><li>Heurística</li><li>Freemium</li><li>MRR</li></ul><div class="quote"><b>Aporte estratégico</b>Investigación UX, análisis de mercado y diseño de modelo de negocio: el diseño como herramienta de decisión, más allá de lo estético.</div></div>
+<div class="shots"><figure class="shot full"><span class="tape">Propuesta</span><div class="frame"><img src="img/dx1.jpg" alt="Comunidad y reseñas enriquecidas"></div><figcaption>Comunidad y reseñas enriquecidas</figcaption></figure><figure class="shot full"><span class="tape">Modelo</span><div class="frame"><img src="img/dx2.jpg" alt="Estrategia de monetización"></div><figcaption>Estrategia de monetización</figcaption></figure></div></div></article><article class="proj rev rv" id="p3-6">
+<div class="big-n" aria-hidden="true">6</div>
+<div class="phead"><span class="pn">3.6</span><div><span class="kind">Marca · Web</span></div></div>
+<h2><span class="t">HostDot</span><em>Identidad y página web de un hosting nuevo</em></h2>
+<div class="pgrid"><div class="ptext"><p class="sum">El naming llegó con la indicación de jugar con un hotdog y el hosting proveniente de servidores. Construí la identidad desde cero y la llevé a una página web real.</p><dl class="facts"><div><dt>Concepto</dt><dd>Una metáfora poco convencional: representar un servidor mediante un hotdog. Rompe la estética fría del hosting y da recordación de marca.</dd></div><div><dt>Sistema</dt><dd>Grilla del logotipo, gradientes, formas derivadas, paleta oscura y patrones, reunidos en un manual de marca con ADN.</dd></div><div><dt>Web</dt><dd>Arquitectura de landing (hero, planes, beneficios, confianza, footer) sobre una grilla de 12 columnas.</dd></div><div><dt>Herramientas</dt><dd>Usé Figma por primera vez, tras varios días de estudio. Luego recreé un banner y un CTA en WordPress con Elementor, en versión responsive.</dd></div></dl><ul class="chips"><li>Figma</li><li>WordPress</li><li>Elementor</li><li>12 columnas</li><li>Dark mode</li></ul></div>
+<div class="shots"><figure class="shot full"><span class="tape">Marca</span><div class="frame"><img src="img/hostdot.jpg" alt="Sistema de marca"></div><figcaption>Sistema de marca</figcaption></figure><figure class="shot "><span class="tape">Web</span><div class="frame"><img src="img/hostweb.jpg" alt="Hero del sitio"></div><figcaption>Hero del sitio</figcaption></figure><figure class="shot "><span class="tape">Banner</span><div class="frame"><img src="img/hostbanner.jpg" alt="Banner para dotsolutions.io"></div><figcaption>Banner para dotsolutions.io</figcaption></figure></div></div></article><article class="proj rv" id="p3-7">
+<div class="big-n" aria-hidden="true">7</div>
+<div class="phead"><span class="pn">3.7</span><div><span class="kind">Dirección de arte · Producción</span></div></div>
+<h2><span class="t">Evento SAP · Cars & Coffee</span><em>Material corporativo B2B de gran formato</em></h2>
+<div class="pgrid"><div class="ptext"><p class="sum">Material gráfico para un evento empresarial junto a SAP: diseño de gran formato, gestión de producción con la imprenta y control de calidad.</p><dl class="facts"><div><dt>Dirección de arte</dt><dd>Moodboard de branding tecnológico y eventos B2B. Fondos oscuros, patrones tecnológicos y detalles lumínicos.</dd></div><div><dt>Piezas</dt><dd>Pendones, panel araña y gráficas de toldo, cuidando la lectura a distancia.</dd></div><div><dt>Cambio de rumbo</dt><dd>Por solicitud de la dirección, orienté los diseños hacia la paleta SAP e integré el ecosistema de partners en el panel araña.</dd></div><div><dt>Producción</dt><dd>Con Impresores Besnier. La cotización pasó de $618.800 a $675.920 IVA incluido, con despacho a Huechuraba.</dd></div><div><dt>Control de calidad</dt><dd>Detecté pixelación de logos y materiales deficientes. Redacté un correo formal y obtuve la reimpresión por garantía del panel araña y el mantel para el evento en Codegua.</dd></div></dl><ul class="chips"><li>Illustrator</li><li>Imprenta</li><li>Proveedores</li><li>Mockup IA</li></ul><div class="quote"><b>Aprendizaje profesional</b>Preparación de archivos para imprenta, control de calidad sobre material físico y gestión profesional con proveedores externos.</div></div>
+<div class="shots"><figure class="shot "><span class="tape">Archivo</span><div class="frame"><img src="img/arana.jpg" alt="Panel araña · archivo para imprenta"></div><figcaption>Panel araña · archivo para imprenta</figcaption></figure><figure class="shot "><span class="tape">Mockup</span><div class="frame"><img src="img/mockup.jpg" alt="Mockup generado con IA"></div><figcaption>Mockup generado con IA</figcaption></figure><figure class="shot "><span class="tape">Pendón</span><div class="frame"><img src="img/pendon.jpg" alt="Pendón"></div><figcaption>Pendón</figcaption></figure><figure class="shot "><span class="tape">Evento</span><div class="frame"><img src="img/evento.jpg" alt="El evento, ya producido"></div><figcaption>El evento, ya producido</figcaption></figure></div></div></article><article class="proj rev rv" id="p3-8">
+<div class="big-n" aria-hidden="true">8</div>
+<div class="phead"><span class="pn">3.8</span><div><span class="kind">Sistemas de marca</span></div></div>
+<h2><span class="t">Kit de marca</span><em>Activos corporativos para todas las áreas</em></h2>
+<div class="pgrid"><div class="ptext"><p class="sum">Creé el paquete de marca oficial de todas las marcas de dot solutions, para ordenar los productos y simplificar el trabajo de las demás áreas.</p><dl class="facts"><div><dt>Estructura</dt><dd>Carpetas corporativas con formatos técnicos por uso: PNG (transparencias y Office), SVG (vector web), PDF (imprenta) y JPG (redes y fondos sólidos).</dd></div><div><dt>Revisión</dt><dd>Consistencia visual, nomenclaturas, formatos y versiones de uso interno y externo.</dd></div><div><dt>Guía</dt><dd>Guía rápida de uso de logos para presentaciones, material comercial, documentos y plataformas digitales.</dd></div><div><dt>Resultado</dt><dd>Una biblioteca de activos ordenada y escalable.</dd></div></dl><ul class="chips"><li>PNG</li><li>SVG</li><li>PDF</li><li>JPG</li><li>Drive corporativo</li></ul></div>
+<div class="shots"><figure class="shot full"><span class="tape">Biblioteca</span><div class="frame"><img src="img/kit.jpg" alt="Carpeta LOGOS en el Drive corporativo"></div><figcaption>Carpeta LOGOS en el Drive corporativo</figcaption></figure></div></div></article>
+<div class="quote rv" style="max-width:640px;margin:0 auto 20px;text-align:center"><b>Cierre y consolidación</b>En las jornadas finales optimicé materiales comerciales existentes, revisé contenidos corporativos para simplificar conceptos técnicos y documenté los proyectos en un portafolio interno.</div></div>
+
+<section class="process" id="proceso"><div class="wrap"><h2 class="rv">Cómo <i>trabajé</i></h2><p class="lead">Un mismo recorrido, repetido en cada proyecto.</p>
+<ol class="proc5 rv"><li><b>1</b><h4>Investigar</h4><p>Auditorías de marca, benchmarks y referencias del rubro.</p></li><li><b>2</b><h4>Conceptualizar</h4><p>Metáforas, isotipos y propuestas que se presentan y se ajustan.</p></li><li><b>3</b><h4>Sistematizar</h4><p>Grillas, módulos, paletas codificadas y manuales.</p></li><li><b>4</b><h4>Aplicar</h4><p>Láminas, mailing, web y piezas sobre la marca ya definida.</p></li><li><b>5</b><h4>Producir</h4><p>Archivos listos para imprenta o implementación, con control de calidad.</p></li></ol></div></section>
+
+<section class="skills"><div class="wrap"><h3>Al terminar<br>la <em>práctica</em></h3>
+<ul class="stack"><li>8 proyectos</li><li>3 marcas</li><li>1 pitch</li><li>4 herramientas</li></ul></div></section>
+<div class="wrap"><p style="font-size:12.5px;color:var(--mut);margin-top:14px">Marcas: Smart Order y Mobile One (rebranding e identidad) y HostDot (creada desde cero). Herramientas nuevas: Figma, HTML, CSS y JavaScript.</p></div>
+
+<section class="sec" id="cierre"><div class="wrap"><span class="kicker">04 · Cierre</span><h2 class="rv">Lo que <i>me llevo</i></h2>
+<div class="learn rv"><article><h3>Pensar en <em>sistemas</em></h3><p>Cada producto debía dialogar con la marca matriz. Decidí con grillas, módulos, paletas codificadas y manuales, no con preferencias aisladas. Fue, probablemente, el aprendizaje técnico más significativo.</p></article>
+<article><h3>Disciplinas que <em>se suman</em></h3><p>Branding, UX/UI, diseño web, email marketing y producción gráfica con proveedores. Mi perfil salió del diseño gráfico tradicional.</p></article>
+<article><h3>Aprender <em>haciendo</em></h3><p>Incorporé Figma, HTML, CSS y JavaScript, presenté propuestas a la dirección y resolví problemas reales, como material impreso defectuoso. Gané autonomía y criterio.</p></article>
+<article><h3>Impacto <em>tangible</em></h3><p>Varios de los logotipos y piezas que desarrollé al inicio de la práctica se incorporaron a la comunicación real de la empresa.</p></article></div></div></section>
+
+<section class="sec" id="vinculo"><div class="wrap"><span class="kicker">05 · Vinculación</span><h2 class="rv">La carrera, <i>en la práctica</i></h2>
+<dl class="link-t rv"><div><dt>Identidad corporativa y branding</dt><dd>Rebranding de Smart Order y Mobile One, creación de HostDot y manuales con grillas y normativas técnicas.</dd></div>
+<div><dt>Teoría del color y composición</dt><dd>Paletas codificadas (verde esmeralda, azul eléctrico, «Deep Carbon») con criterios estratégicos y psicológicos.</dd></div>
+<div><dt>Tipografía</dt><dd>Selección y jerarquía de familias geométricas (Poppins, Lexend, Satoshi) según legibilidad y coherencia.</dd></div>
+<div><dt>Diseño digital y UX/UI</dt><dd>Informe UX de Dot Experiences, prototipado de componentes (Order Card) y diseño de interfaz en Figma.</dd></div>
+<div><dt>Diseño web y maquetación</dt><dd>Sitio HostDot con grilla de 12 columnas, WordPress, Elementor y diseño responsivo.</dd></div>
+<div><dt>Diseño publicitario y editorial</dt><dd>Email marketing, brochures, pendones y material de gran formato para un evento corporativo.</dd></div>
+<div><dt>Producción gráfica</dt><dd>Preparación de archivos para imprenta, control de calidad y gestión con proveedores.</dd></div></dl></div></section>
+
+<section class="thanks"><div class="wrap"><h2>Gracias<br>por la <em>confianza</em></h2><div>
+<p>Al equipo de <b>dot solutions</b>, por permitirme participar en proyectos reales de alto impacto dentro de su ecosistema de productos.</p>
+<p>A mi supervisor <b>Henry Tortoza</b> y a la dirección de la empresa, por guiarme, retroalimentar mi trabajo y abrirme las puertas a áreas tan diversas.</p>
+<p>A mi profesora guía <b>Desiree Alvarado Díaz</b> y al <b>Instituto Profesional Santo Tomás</b>, cuya formación fue la base para desenvolverme con criterio profesional.</p></div></div></section>
+
+<section class="contact"><div class="wrap"><span class="k">Hablemos</span><h2>Javiera<br><i>Menéndez</i></h2><span class="script">diseño digital &amp; publicitario</span>
+<p>Técnico en Diseño Digital y Publicitario. Disponible para conversar sobre marca, UX y web.</p><a class="mail" href="mailto:menendezjaviera@gmail.com">menendezjaviera@gmail.com</a>
+<div class="refs" id="refs"><span>Referencias:</span><a href="https://www.dotsolutions.io">dotsolutions.io</a><a href="https://www.adobe.com/cl/products/illustrator">Adobe Illustrator</a><a href="https://www.figma.com">Figma</a><a href="https://wordpress.org">WordPress</a><a href="https://fluent2.microsoft.design">Fluent Design</a><a href="https://www.sap.com">SAP Business One</a></div></div></section>
+<section class="next"><div class="wrap"><small>Epílogo</small><h2>Y la historia <i>sigue</i></h2><p style="max-width:520px;margin:0 auto 32px">Terminó la práctica, pero no mi trabajo en dot solutions. Esto es lo que vino después.</p><button class="btn big2" data-go="despues">Lo que vino después →</button></div></section>
+<footer><div class="wrap"><span>Informe de práctica laboral · 2026</span><span>IPST · dot solutions</span></div></footer></div>
+
+<div id="despues" hidden>
+<nav><div class="wrap"><a class="logo" href="#">Javiera Menéndez</a><ul><li><a href="#linea">Línea de tiempo</a></li><li><a href="#areas">Áreas</a></li></ul><button class="btn k back" data-go="main">← Volver al informe</button></div></nav>
+<header class="hero"><div class="wrap">
+<p class="hello">Después de la práctica</p>
+<h1 class="big">Sigo<i>.</i></h1>
+<div class="de">en dot solutions</div>
+<div class="name">Javiera Menéndez<svg viewBox="0 0 400 30" fill="none" stroke="#f0606f" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M4 18C60 4 120 26 190 14S320 8 396 16"/></svg></div>
+<div class="intro"><p class="q">Desde <mark>noviembre de 2026</mark> asumí el marketing de dot solutions, junto con el diseño web, el diseño gráfico y el mailing. <b>Pasé de diseñar piezas a participar en cómo se construyen, se explican y se cuentan los productos.</b></p>
+<div class="meta">Qué cambió<span>Producto Mobile One</span><span>Web y sitios</span><span>Avisos de desarrollo</span><span>Marketing y contenido 2027</span></div></div>
+</div></header>
+
+<section class="sec" id="areas"><div class="wrap"><span class="kicker">En cuatro líneas</span><h2>Lo que <i>hago hoy</i></h2>
+<div class="areas"><div><b>1</b><h4>Producto</h4><p>Prototipos, guías y tutoriales de Mobile One: cómo se usa el POS, la caja y el monitoreo.</p></div><div><b>2</b><h4>Web</h4><p>Sitios de dot solutions y Mobile One, y prototipos para Grupo Los Robles y Grupo Mil Sabores.</p></div><div><b>3</b><h4>Comunicación</h4><p>Avisos de desarrollo para el equipo: lo técnico, explicado en simple.</p></div><div><b>4</b><h4>Marketing</h4><p>Estrategia, calendario y piezas para LinkedIn, Instagram y Facebook.</p></div></div></div></section>
+
+<section class="sec" id="linea" style="padding-top:60px"><div class="wrap"><span class="kicker">Línea de tiempo</span><h2>Mes a <i>mes</i></h2>
+<ol class="tl">
+<li><span class="when">Desde ago 2026</span><div><h3>Sitio web de dot solutions<em>Astro · español e inglés</em></h3></div><div><p>Construcción del sitio de la empresa: páginas de productos, industrias, socio SAP en Chile, medición de visitas, SEO bilingüe y un blog con artículos semanales. Después sumé la sección de webinars, con inscripción conectada a una planilla, y la página de la grabación.</p><ul class="chips"><li>Web</li><li>SEO</li><li>Blog</li><li>Webinars</li></ul></div></li>
+<li><span class="when">Desde oct 2026</span><div><h3>Avisos de desarrollo<em>comunicación interna de producto</em></h3></div><div><p>Una serie de anuncios para todo el equipo, cada uno como página web, mailing y mensaje para el chat interno. Traducen avances técnicos a lenguaje simple: monitorización de servidores, integraciones, uso de Smart Order, portal de proveedores, el cambio de herramientas internas y noticias de la empresa.</p><ul class="chips"><li>Mailing</li><li>Páginas web</li><li>Dot Talk</li><li>Explicar lo técnico</li></ul></div></li>
+<li><span class="when">Oct–dic 2026</span><div><h3>Mobile One · producto<em>prototipos y guía de uso</em></h3></div><div><p>Prototipos de interfaz para la caja del POS y para el monitoreo de caja y las métricas de uso (dos versiones para decidir). Guía de migración al nuevo Mobile One. Y un tutorial interactivo para aprender a vender, en caja o con el POS móvil, con una guía hablada.</p><ul class="chips"><li>Prototipos</li><li>UX</li><li>Tutorial interactivo</li><li>Voz con IA</li></ul></div></li>
+<li><span class="when">Nov 2026</span><div><h3>Mobile One · sitio y marca<em>nuevo mobile-one.io</em></h3></div><div><p>Sitio completo: inicio, producto, integraciones, industrias, recursos y contacto, con la identidad de marca y mediciones de clics. Siguieron ajustes del hero del POS y del pie de página. Junto con el kit de lanzamiento y los perfiles de LinkedIn e Instagram.</p><ul class="chips"><li>Sitio web</li><li>Kit de lanzamiento</li><li>LinkedIn</li><li>Instagram</li></ul></div></li>
+<li><span class="when">Nov 2026</span><div><h3>Asumo el marketing<em>de la práctica al área</em></h3></div><div><p>Tomé las cuentas y la estrategia de redes de la empresa. Replanteé el enfoque para una audiencia B2B de empresas grandes: calidad de contactos antes que volumen, con LinkedIn como canal principal.</p><ul class="chips"><li>LinkedIn primero</li><li>B2B</li><li>Plan de marketing</li></ul></div></li>
+<li><span class="when">Nov 2026</span><div><h3>Webinar SAP Business One<em>«se prepara para la versión 11»</em></h3></div><div><p>Gráficas, textos y calendarización de la difusión. Después del evento, la postproducción: edición de la grabación, carrusel resumen para LinkedIn, miniatura para YouTube y tres cortos.</p><ul class="chips"><li>Difusión</li><li>Postproducción</li><li>Carrusel</li><li>Shorts</li></ul></div></li>
+<li><span class="when">Nov 2026</span><div><h3>Análisis de competencia<em>qué funciona en el rubro</em></h3></div><div><p>Un estudio de cómo comunican otras empresas del sector y qué formatos funcionan mejor. Sus hallazgos orientaron el plan de grabación y los contenidos siguientes.</p><ul class="chips"><li>Benchmark</li><li>Presentación interna</li></ul></div></li>
+<li><span class="when">Dic 2026</span><div><h3>Campaña Mobile One para pymes<em>propuesta para 2027</em></h3></div><div><p>Una propuesta de campaña con canales, medición y decisiones abiertas para la dirección, más mockups de brandeo para tiendas que muestran cómo se vería la marca en el punto de venta.</p><ul class="chips"><li>Campaña</li><li>Mockups</li><li>Presentación a dirección</li></ul></div></li>
+<li><span class="when">2027</span><div><h3>Plan de contenidos<em>producción por lotes</em></h3></div><div><p>Un sistema para producir los contenidos de cada mes con dos meses de anticipación, con aprobación de la dirección antes de agendar. Así queda margen para el trabajo de producto y diseño.</p><ul class="chips"><li>Calendario mensual</li><li>Aprobaciones</li><li>Programación</li></ul></div></li>
+</ol>
+<div style="text-align:center;margin-top:60px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a class="btn k" href="https://jpmenenm.github.io/portafolio/" target="_blank" rel="noopener">Ver mi portafolio web ↗</a><button class="btn o back" style="border:1.5px solid var(--ink)" data-go="main">← Volver al informe</button></div>
+</div></section>
+<footer><div class="wrap"><span>Después de la práctica · 2026</span><span>dot solutions</span></div></footer>
+</div>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const pg=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;pg.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+const mainEl=document.getElementById('main'),chap=document.getElementById('despues');
+function show(w){const c=w==='despues';mainEl.hidden=c;chap.hidden=!c;window.scrollTo(0,0);document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'))}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.go);try{history.replaceState(null,'',b.dataset.go==='despues'?'#despues':'#')}catch(e){}}));
+if(location.hash==='#despues')show('despues');
+</script></body></html>
